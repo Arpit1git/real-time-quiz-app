@@ -1,9 +1,22 @@
 import apiClient from '../../../api/apiClient.ts';
 
-import type {AuthResponse,RegisterResult,LoginResult} from '../types/index.ts';
+import type {AuthResponse,RegisterResult,LoginResult,User} from '../types/index.ts';
 
 
 
+export const  getMe = async()=>{
+        try {
+
+            const res = await apiClient.get<User>("/api/auth/me");
+            
+            if(res.data && res.status==200){
+                return res.data;
+            }
+            
+        } catch (error:any) {
+            
+        }
+}
 
 const login  = async(email:string,password:string): Promise<LoginResult>=>{
     

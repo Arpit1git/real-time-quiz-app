@@ -19,7 +19,7 @@ const Login = () => {
 
         if (result.success) {
             console.log("Logged in successfully!", result.data);
-            navigate('/GenerateQuizByAi'); 
+            navigate('/'); 
         } else {
             setError(result.error || 'Login failed. Please try again.');
         }

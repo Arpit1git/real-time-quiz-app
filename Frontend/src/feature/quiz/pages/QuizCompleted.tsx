@@ -1,11 +1,9 @@
-interface Player {
-    name: string;
-    regd: string;
-    score: number;
-}
+import type {studentScore} from '../types/indexs.ts';
+
+
 
 interface QuizCompletedProps {
-    leaderboard: Player[];
+    leaderboard: studentScore[];
 }
 
 const QuizCompleted = ({ leaderboard }: QuizCompletedProps) => {

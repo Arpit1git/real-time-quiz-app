@@ -113,12 +113,21 @@ export type GoLive ={
 }
 
 export interface playerjoinedInerface {
-     regd:number,
+     regd:string,
      name:string,
-     socketId:string
+     socketId?:string,
+     score?:number
+   
+
 }
 
 export interface TeacherDashBoardProps{
     socket:any,
     pin:string,
+    regd?:string,
+}
+
+export interface studentScore extends playerjoinedInerface{
+    totalParticipaent:number,
+    rank:number
 }

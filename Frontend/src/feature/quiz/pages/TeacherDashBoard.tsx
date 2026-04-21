@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import type { TeacherDashBoardProps, LiveQuizQuestion } from '../types/indexs.tsx';
 import QuizCompleted from './QuizCompleted'; // Make sure this path is correct for your project!
+
 
 const TeacherDashBoard = ({ socket, pin }: TeacherDashBoardProps) => {
 
@@ -14,11 +16,18 @@ const TeacherDashBoard = ({ socket, pin }: TeacherDashBoardProps) => {
     
     const [finalLeaderboard, setFinalLeaderboard] = useState<any[] | null>(null);
 
+   const navigate = useNavigate();
+
     useEffect(() => {
+
+
+
 
         if(!pin || !socket)  {
             return;
         }
+
+        
 
        
         socket.emit("fetch_next_question", { pin });
@@ -86,7 +95,21 @@ const TeacherDashBoard = ({ socket, pin }: TeacherDashBoardProps) => {
 
     const handleCancleQuiz = () => {
         if (confirm("Are you sure you want to cancle the quiz for everyone? No data should Save .....")) {
+
+            console.log("cancelling quiz work ......");
+            
             socket.emit("cancel_quiz", { pin });
+
+
+            socket.off("new_question");
+            socket.off("timer_tick");
+            socket.off("student_answered");
+            socket.off("leaderboard_data");
+            socket.off("quiz_completed"); 
+
+            navigate("/MyQuizzes");
+          
+            
         }
     };
 

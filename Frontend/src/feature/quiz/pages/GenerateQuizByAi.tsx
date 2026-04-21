@@ -3,9 +3,13 @@ import { useNavigate } from 'react-router';
 import type { GenAiReport, QuizFormData ,QuizBody} from '../types/indexs.ts';
 import {genrateAiQuestion }  from '../services/createQuizByAi.services.ts';
 
+import {useAuth} from '../../auth/hook/useAuth.ts';
+
 const GenrateQuizByAi = () => {
 
     const navigate  = useNavigate();
+
+    const {user} = useAuth();
     
     const [formData, setFormData] = useState<QuizFormData>({
         quizName: "",
@@ -104,12 +108,21 @@ const GenrateQuizByAi = () => {
                      <p className="text-slate-400 mt-2">Configure your parameters and let the AI generate the perfect test.</p>
                    </div>
 
-                   <button 
+                   {
+                   user==null?
+                    <button 
+                   className='rounded-xl bg-gray-800 m-7  px-8  gap'
+                   onClick={()=>{navigate("/login")}}
+                   >
+                     login
+                  </button>
+                    :<button 
                    className='rounded-xl bg-gray-800 m-7  px-8  gap'
                    onClick={()=>{navigate("/MyQuizzes")}}
                    >
                      MyQuizzes
                    </button>
+                   }
                 </div>
 
                 {/* Error Banner UI (Only shows up if validationError has text) */}
@@ -242,6 +255,7 @@ const GenrateQuizByAi = () => {
                                 on <span className="text-emerald-400 font-bold">{formData.topic || 'your topic'}</span> with <span className="text-emerald-400 font-bold">{formData.noOfQuestion}</span> questions.
                             </p>
                             <button 
+                                disabled={user==null?true:false}
                                 type="submit"
                                 className="flex items-center justify-center gap-2 px-10 py-4 bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)] w-full md:w-auto text-lg cursor-pointer"
                             >

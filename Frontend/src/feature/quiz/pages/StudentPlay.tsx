@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { Socket } from "socket.io-client";
 import { Loader2 } from "lucide-react";
-import QuizCompleted from "./QuizCompleted"; 
+import Score from "./Score.tsx";
+import type {playerjoinedInerface, studentScore,TeacherDashBoardProps} from '../types/indexs.ts';
+
+import StudentJoin from "./StudentJoin.tsx";
+
 
 interface QuestionInfo {
     question: string;
@@ -11,15 +14,12 @@ interface QuestionInfo {
 
 }
 
-interface StudentPlayProps {
-    socket: Socket;
-    pin: string;    
-    regd: string;
-}
 
-const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
 
- console.log(`pin :${pin} , regd :${regd} /n socket : ${socket}`);
+
+const StudentPlay = ({ socket, pin, regd }:TeacherDashBoardProps) => {
+
+
     
    
     const [question, setQuestion] = useState<QuestionInfo | null>(null);
@@ -32,9 +32,13 @@ const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
     const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);        
  
    
-    const [finalLeaderboard, setFinalLeaderboard] = useState<any[] | null>(null);
+    const [finalLeaderboard, setFinalLeaderboard] = useState<studentScore>();
 
-    console.log("bottom from studentPlay.tsx.............");
+    const [quizCancel, setQuizCancel] = useState<boolean>(false);
+
+  
+
+   
     
     useEffect(() => {
         if (!socket) return;
@@ -43,7 +47,6 @@ const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
 
             setQuestion(newQuestion);
             setTimeLeft(newQuestion.timeLimit);
-            
             setSelectedAnswers([]);
             setCorrectAnswers(null);
             setHasSubmitted(false);
@@ -60,18 +63,48 @@ const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
         });
 
       
-        socket.on("quiz_completed", (finalScores: any[]) => {
-            setFinalLeaderboard(finalScores);
+        socket.on("quiz_completed", (finalScores: playerjoinedInerface[]) => {
+            
+            let data:studentScore | undefined;
+
+            finalScores.forEach((ele:playerjoinedInerface,index:number)=>{
+                 
+                   if(ele.regd===regd){
+                      data ={
+                        ...ele,
+                        totalParticipaent:finalScores.length,
+                        rank:index+1,
+                      }
+                   }
+                   console.log("data studentScore",data);
+                   
+            })
+
+
+          
+           
+           
+                 setFinalLeaderboard(data);
+            
+
         });
+
+        socket.on("quiz_end",(msg:string)=>{
+            setQuizCancel(true);
+            alert(`${msg}`);
+        });
+
 
         return () => {
             socket.off("new_question");
             socket.off("timer_tick");
             socket.off("time_up");
             socket.off("quiz_completed"); 
+            socket.off("quiz_end");
         };
 
-    }, [socket]);
+    }, [socket,quizCancel,regd]);
+
 
     const handleOptionToggle = (option: string) => {
         if (isWaitingForNext || hasSubmitted || correctAnswers) return;
@@ -90,8 +123,6 @@ const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
 
         setHasSubmitted(true); 
 
-        console.log("Subited answer......................");
-        
 
         socket.emit("submit_answer", {
             pin,
@@ -101,12 +132,19 @@ const StudentPlay = ({ socket, pin, regd }: StudentPlayProps) => {
     };
 
  
-    if (finalLeaderboard) {
-        return <QuizCompleted leaderboard={finalLeaderboard} />;
+    if (finalLeaderboard && !quizCancel) {
+        return <Score { ...finalLeaderboard} />
     }
 
+
+
+    if(quizCancel){
+        return <StudentJoin/>;
+    }
     
-    if (isWaitingForNext && !question && !correctAnswers) {
+
+    
+    if (isWaitingForNext && !question && !correctAnswers && !quizCancel) {
         return (
             <div className="min-h-screen bg-[#0B0A10] flex flex-col items-center justify-center p-6 text-center">
                 <Loader2 className="w-16 h-16 text-indigo-500 animate-spin mb-6" />

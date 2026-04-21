@@ -14,7 +14,6 @@ const MyQuizzes = () => {
 
 
 
-    // --- STATES ---
     const [quizzes, setQuizzes] = useState<QuizCardData[]>([]);
     const [searchInput, setSearchInput] = useState("");         
     const [debouncedSearch, setDebouncedSearch] = useState("");  
@@ -25,13 +24,10 @@ const MyQuizzes = () => {
 
         
           if (res.success) {
-            // Inside this block, TypeScript KNOWS 'data' exists. No more red lines!
             setQuizzes(res.data);
         } else {
-            // Handle the error state (e.g., show an alert or set an error state)
             console.error(res.message);
         }
-
         }
 
         fetchQuizzes();
@@ -41,7 +37,7 @@ const MyQuizzes = () => {
 
     
 
-    //  DEBOUNCE LOGIC 
+   
     useEffect(() => {
    
         const timer = setTimeout(() => {
@@ -52,8 +48,7 @@ const MyQuizzes = () => {
         return () => clearTimeout(timer);
     }, [searchInput]);
 
-    // --- DERIVED STATE ---
-    // Only filter the array using the delayed debounced value
+
 
     const filteredQuizzes = quizzes.filter(quiz => 
         quiz.quizName.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
@@ -61,12 +56,12 @@ const MyQuizzes = () => {
     );
 
 
-    // --- ACTION HANDLERS ---
+   
     const handlePreview = (draftId: string, quizName: string) => {
         navigate(`/PreviewQuiz/${draftId}/${encodeURIComponent(quizName)}`);
     };
 
-    // goLive or Published Quiz HANDLERS
+    
 
      const startLiveQuiz = async(quizId:string)=>{
 
@@ -105,18 +100,11 @@ const MyQuizzes = () => {
     };
 
     const handleCreateNew = () => {
-        navigate("/GenerateQuizByAi");
+        navigate("/");
     };
 
-    // --- HELPER FUNCTIONS FOR UI STYLING ---
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'PUBLISHED': return 'text-purple-400 bg-purple-500/10 border-purple-500/20';
-            case 'LIVE': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
-            case 'DRAFT': return 'text-slate-400 bg-slate-500/10 border-slate-500/20';
-            default: return 'text-slate-400 bg-slate-800 border-slate-700';
-        }
-    };
+ 
+    
 
     const getLevelColor = (level: string) => {
         switch (level) {

@@ -1,10 +1,15 @@
 
 import {RouterProvider} from 'react-router';
 import router from './App.routers';
+import {AuthProvider} from "./feature/auth/authContext.tsx";
 
 const App = () => {
   return (
-    <RouterProvider router={router}/>
+       
+    <AuthProvider>
+       <RouterProvider router={router}/>
+    </AuthProvider>
+      
   )
 }
 

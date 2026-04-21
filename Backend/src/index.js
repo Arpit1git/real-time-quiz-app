@@ -205,6 +205,8 @@ io.on('connection', (socket) => {
 
                     await redisClient.del(draftKey); 
 
+                    io.to(pin).emit("quiz_end","quiz is cancelled")
+
                        return;
                     } catch (error) {
                         console.error("error from cancel_quiz :",error.message);
@@ -322,7 +324,7 @@ io.on('connection', (socket) => {
    socket.on("submit_answer", async ({ pin, regd, answer }) => {
            
 
-          console.log(`answer submited  pin : ${pin} , regd: ${regd}`);
+         
           
             if(!pin || !regd )
                 {
@@ -352,7 +354,7 @@ io.on('connection', (socket) => {
 
             if (sessionData.answeredThisRound.includes(regd)) { 
 
-                console.log("return at index:",sessionData.currentQuestionIndex);
+                // console.log("return at index:",sessionData.currentQuestionIndex);
                 return;
 
             }                                                        
@@ -389,11 +391,11 @@ io.on('connection', (socket) => {
 
             if (playerIndex !== -1) {
 
-                console.log("/n from playerIndex before ", sessionData.players[playerIndex].score);                
+                // console.log("/n from playerIndex before ", sessionData.players[playerIndex].score);                
                 sessionData.players[playerIndex].score = (sessionData.players[playerIndex].score ) + pointsEarned;
-                console.log("/n from playerIndex after", sessionData.players[playerIndex].score);                   
+                // console.log("/n from playerIndex after", sessionData.players[playerIndex].score);                   
                 sessionData.answeredThisRound.push(regd);
-                console.log("/n from playerIndex", sessionData.players[playerIndex].score);  
+                // console.log("/n from playerIndex", sessionData.players[playerIndex].score);  
 
             }
 

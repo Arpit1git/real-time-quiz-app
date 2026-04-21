@@ -187,7 +187,7 @@ export const refreshTokenController = async(req,res)=>{
         console.log("\n incomingRefreshToken :",incomingRefreshToken);
         
 
-        if(findUser?.refreshToken != incomingRefreshToken){
+        if(findUser.refreshToken != incomingRefreshToken){
             console.log("Refresh token is invalid or expired");
             
              return res.status(401).json({
@@ -242,8 +242,9 @@ export const refreshTokenController = async(req,res)=>{
 
 export const getMeController = async(req,res)=>{
      try {
+       console.log("me route runs");
        
-        return res.sataus(200).json({
+        return res.status(200).json({
                success:true,
                message:"",
                user:req.user,

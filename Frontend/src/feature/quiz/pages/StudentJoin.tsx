@@ -7,9 +7,6 @@ import StudentPlay from './StudentPlay.tsx';
 const SOCKET_URL = "http://localhost:8888";
 
 
-// const StudentPlay = ({ socket , pin }: { socket: any, pin: string }) => (
-//     <div className="text-white text-center mt-20 text-2xl">Game is Starting for PIN: {pin}!</div>
-// );
 
 const StudentJoin = () => {
 
